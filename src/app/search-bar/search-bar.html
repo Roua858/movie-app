@@ -1,0 +1,6 @@
+<!-- E-1 : (input) se déclenche à chaque caractère tapé -->
+<div class="search">
+  <fa-icon [icon]="faSearch"></fa-icon>
+  <input #titleInput type="text" placeholder="movie title" aria-label="Movie title"
+         (input)="searchMovieByTitle(titleInput.value)">
+</div>

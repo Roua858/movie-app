@@ -1,0 +1,10 @@
+<p class="empty" *ngIf="movies.length === 0">{{ emptyText }}</p>
+<div class="grid">
+  <!-- clic sur un film -> route movie/:id -> movie-detail -->
+  <a class="card" *ngFor="let movie of movies" [routerLink]="['/movie', movie.id]">
+    <img *ngIf="movie.poster_path" [src]="imageUrl + movie.poster_path" [alt]="movie.title">
+    <div class="no-img" *ngIf="!movie.poster_path">No image</div>
+    <span class="title">{{ movie.title }}</span>
+    <span class="vote">{{ movie.vote_average | number:'1.1-1' }} / 10</span>
+  </a>
+</div>

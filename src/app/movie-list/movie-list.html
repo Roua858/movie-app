@@ -1,0 +1,18 @@
+<!-- (titleEvent) : le père reçoit le titre envoyé par le fils -->
+<app-search-bar (titleEvent)="onSearch($event)"></app-search-bar>
+
+<!-- F (NB) : ngIf ; else + ng-template
+     s'il y a une recherche -> résultats ; sinon -> liste complète -->
+<app-movie-search *ngIf="searchResult(); else allMovies" [movies]="searchResult()!"></app-movie-search>
+
+<ng-template #allMovies>
+  <!-- Le premier film de la liste est mis en avant en grand -->
+  <a class="featured" *ngIf="movieList()[0] as first" [routerLink]="['/movie', first.id]">
+    <img *ngIf="first.backdrop_path" [src]="backdropUrl + first.backdrop_path" alt="">
+    <span class="text">
+      <strong>{{ first.title }}</strong>
+      <span class="overview">{{ first.overview }}</span>
+    </span>
+  </a>
+  <app-movie-search [movies]="movieList()" [emptyText]="message()"></app-movie-search>
+</ng-template>

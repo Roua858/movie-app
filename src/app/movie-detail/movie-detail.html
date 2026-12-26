@@ -1,0 +1,30 @@
+<div class="detail" *ngIf="movie() as movie; else loading">
+  <img class="backdrop" *ngIf="movie.backdrop_path" [src]="backdropUrl + movie.backdrop_path" alt="">
+  <div class="poster">
+    <img *ngIf="movie.poster_path" [src]="imageUrl + movie.poster_path" [alt]="movie.title">
+    <!-- cœur rouge si le film est dans la wish list ; clic = ajouter / retirer -->
+    <button class="heart" [class.active]="movieService.isInWishlist(movie.id)"
+            (click)="movieService.toggleWishlist(movie)">
+      <fa-icon [icon]="faHeart"></fa-icon>
+      {{ movieService.isInWishlist(movie.id) ? 'Remove from wish list' : 'Add to wish list' }}
+    </button>
+  </div>
+
+  <div class="infos">
+    <h2>{{ movie.title }}</h2>
+    <table>
+      <tr><th>Original title</th><td>{{ movie.original_title }}</td></tr>
+      <tr><th>Original language</th><td>{{ movie.original_language }}</td></tr>
+      <tr><th>Release date</th><td>{{ movie.release_date | date:'mediumDate' }}</td></tr>
+      <tr><th>Popularity</th><td>{{ movie.popularity }}</td></tr>
+      <tr><th>Vote average</th><td>{{ movie.vote_average | number:'1.1-1' }}</td></tr>
+      <tr><th>Vote count</th><td>{{ movie.vote_count }}</td></tr>
+    </table>
+    <h3>Overview</h3>
+    <p>{{ movie.overview }}</p>
+  </div>
+</div>
+
+<ng-template #loading>
+  <p class="loading">Loading...</p>
+</ng-template>

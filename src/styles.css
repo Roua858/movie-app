@@ -1,0 +1,24 @@
+/* Polices installées avec : npm install @fontsource/anton @fontsource/archivo */
+@import "@fontsource/anton/400.css";
+@import "@fontsource/archivo/400.css";
+@import "@fontsource/archivo/600.css";
+
+/* Couleurs du site : le velours rouge d'une salle et l'enseigne lumineuse */
+:root {
+  --velvet: #4a0b19;
+  --velvet-dark: #2c050e;
+  --light: #fff4d6;
+  --bulb: #ffc23c;
+  --ink: #1d0a0d;
+}
+
+body {
+  margin: 0;
+  background: var(--velvet-dark);
+  color: var(--light);
+  font-family: 'Archivo', Arial, sans-serif;
+}
+
+button, input { font: inherit; }
+
+:focus-visible { outline: 3px solid var(--bulb); outline-offset: 3px; }

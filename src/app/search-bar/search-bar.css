@@ -1,0 +1,6 @@
+/* E-2 */
+.search { display: flex; align-items: center; gap: 14px; margin: 24px; border-bottom: 2px solid var(--bulb); color: var(--bulb); font-size: 22px; }
+input { flex: 1; min-width: 0; padding: 12px 0; border: 0; background: none; color: var(--light); font-size: 22px; }
+input::placeholder { color: #c9a9a0; }
+input:focus { outline: none; }
+.search:focus-within { border-bottom-width: 4px; margin-bottom: 22px; }
